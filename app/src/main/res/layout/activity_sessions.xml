@@ -11,7 +11,9 @@
         android:id="@+id/session"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="24dp">
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="42dp">
 
     <ImageButton
         android:id="@+id/btnMenuToggle"

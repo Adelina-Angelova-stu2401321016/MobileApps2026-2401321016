@@ -47,6 +47,12 @@ class SessionItemAdapter(
 
             binding.btnSaveWordNote.setOnClickListener {
                 val noteText = binding.etWordNote.text.toString().trim()
+                val noteRule = com.project.visprapp.utils.validation.Validatable.validateNote(noteText)
+                if (!noteRule.isValid) {
+                    binding.etWordNote.error = noteRule.errorMessage
+                    return@setOnClickListener
+                }
+                binding.etWordNote.error = null
                 onSaveWordNote(item, noteText)
             }
 

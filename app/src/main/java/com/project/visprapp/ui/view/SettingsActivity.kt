@@ -64,10 +64,13 @@ class SettingsActivity : AppCompatActivity() {
     private fun setupUserProfileEditing() {
         binding.btnSaveUsername.setOnClickListener {
             val newUsername = binding.etUsernameSettings.text.toString().trim()
-            if (newUsername.isEmpty()) {
-                Toast.makeText(this, "Username cannot be empty", Toast.LENGTH_SHORT).show()
+            val usernameRule = com.project.visprapp.utils.validation.Validatable.validateUsername(newUsername)
+            if (!usernameRule.isValid) {
+                binding.tilUsernameSettings.error = usernameRule.errorMessage
+                Toast.makeText(this, usernameRule.errorMessage, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            binding.tilUsernameSettings.error = null
 
             val user = activeUser
             if (user != null) {

@@ -157,10 +157,13 @@ class LoginActivity : AppCompatActivity() {
 
     private fun saveUserProfile() {
         val username = binding.etUsername.text.toString().trim()
-        if (username.isEmpty()) {
-            Toast.makeText(this, "Please enter a username", Toast.LENGTH_SHORT).show()
+        val usernameRule = com.project.visprapp.utils.validation.Validatable.validateUsername(username)
+        if (!usernameRule.isValid) {
+            binding.tilUsername.error = usernameRule.errorMessage
+            Toast.makeText(this, usernameRule.errorMessage, Toast.LENGTH_SHORT).show()
             return
         }
+        binding.tilUsername.error = null
 
         lifecycleScope.launch {
             val normalizedEmail = currentEmail.trim().lowercase()

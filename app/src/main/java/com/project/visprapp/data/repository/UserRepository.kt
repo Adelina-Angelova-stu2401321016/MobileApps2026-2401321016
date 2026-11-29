@@ -23,7 +23,7 @@ class UserRepository(context: Context) {
             email = "test@vispr.com",
             dtCreated = System.currentTimeMillis(),
             lastLogin = System.currentTimeMillis(),
-            isLoggedIn = true,
+            isLoggedIn = false,
             username = "Sadie",
             avatarColor = "#00FFCC"
         )

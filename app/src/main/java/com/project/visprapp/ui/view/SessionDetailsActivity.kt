@@ -187,6 +187,14 @@ class SessionDetailsActivity : AppCompatActivity() {
     private fun setupClickListeners() {
         binding.btnSaveNotes.setOnClickListener {
             val notesText = binding.etSessionNotes.text.toString().trim()
+            val noteRule = com.project.visprapp.utils.validation.Validatable.validateNote(notesText)
+            if (!noteRule.isValid) {
+                binding.tilNotes.error = noteRule.errorMessage
+                Toast.makeText(this, noteRule.errorMessage, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            binding.tilNotes.error = null
+
             lifecycleScope.launch {
                 sessionRepository.updateSessionNotes(currentSessionId, notesText)
                 Toast.makeText(this@SessionDetailsActivity, "Note saved!", Toast.LENGTH_SHORT).show()
@@ -195,6 +203,7 @@ class SessionDetailsActivity : AppCompatActivity() {
 
         binding.btnClearNotes.setOnClickListener {
             binding.etSessionNotes.setText("")
+            binding.tilNotes.error = null
             lifecycleScope.launch {
                 sessionRepository.updateSessionNotes(currentSessionId, "")
                 Toast.makeText(this@SessionDetailsActivity, "Note cleared!", Toast.LENGTH_SHORT).show()

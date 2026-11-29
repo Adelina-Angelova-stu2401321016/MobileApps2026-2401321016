@@ -93,4 +93,4 @@ Vispr е Android приложение, разработено на Kotlin, из�
 
 ## 7. Apk 
 Можете да изтеглите готовото за употреба APK приложение директно от тук:
-- [📥 Изтегли Vispr APK](./app/release/app-release.apk?raw=true) 
+- [📥 Изтегли Vispr APK](./apk/app-release.apk?raw=true) 
